@@ -6,7 +6,7 @@ A production-grade **Manifest V3 Chrome Extension** that reads your resume, stru
 
 ---
 
-## ✨ What it does
+## What it does
 
 1. **Upload** a PDF or DOCX resume in the popup.
 2. **Extract** text locally in the browser (pdf.js / mammoth — no upload to any server).
@@ -21,7 +21,7 @@ A production-grade **Manifest V3 Chrome Extension** that reads your resume, stru
 
 ---
 
-## 🗂 Project structure
+## Project structure
 
 ```
 workday-ai-autofill/
@@ -65,7 +65,7 @@ workday-ai-autofill/
 
 ---
 
-## 🚀 Setup
+## Setup
 
 ### Prerequisites
 - Node.js ≥ 18
@@ -97,7 +97,7 @@ npm run typecheck
 
 ---
 
-## 🧠 How a fill happens (end to end)
+## How a fill happens (end to end)
 
 ```
 Popup (Resume tab)                 Background (service worker)        OpenAI
@@ -117,12 +117,12 @@ Workday tab (content script)
   render REVIEW overlay  ⟵ user approves / edits
   user clicks "Fill approved"
   autofill engine: focus→input→change→blur per field
-  ⛔ STOP. User reviews and clicks Workday's Submit themselves.
+  STOP. User reviews and clicks Workday's Submit themselves.
 ```
 
 ---
 
-## 🤖 OpenAI integration
+## OpenAI integration
 
 - **Where:** all model calls run in the **background service worker** ([src/ai/](src/ai/)). Content scripts and the popup never see the API key.
 - **Two calls:**
@@ -135,7 +135,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design, [PROMPTING.md](PROMP
 
 ---
 
-## 🛡️ Reliability & safety features
+## Reliability & safety features
 
 - **AI + heuristics** — a deterministic heuristic layer ([heuristicMapper.ts](src/ai/heuristicMapper.ts)) reinforces weak AI answers and is the sole fallback when the API key/network is unavailable, so obvious fields still map.
 - **Repeatable sections** — auto-expands "Add Another" Experience/Education sections to fit every resume entry before filling.
@@ -148,7 +148,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design, [PROMPTING.md](PROMP
 
 ---
 
-## 🔒 Security (summary)
+## Security (summary)
 
 - API key lives in `chrome.storage.local` (device-only, **not** `storage.sync`), held only by the background worker.
 - `host_permissions` are scoped to Workday domains + `api.openai.com`; CSP `connect-src` is locked to OpenAI.
@@ -159,7 +159,7 @@ Full details in [SECURITY.md](SECURITY.md).
 
 ---
 
-## ⚠️ Limitations & notes
+## Limitations & notes
 
 - Scanned-image PDFs (no selectable text) can't be parsed — use a text PDF or DOCX.
 - File-upload fields (e.g. attaching the resume PDF) must be done manually; browsers forbid programmatic file selection.
